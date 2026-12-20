@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solstice Canyon Runner — a golden-hour flight game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <section id="menu">
+    <h1>Solstice Canyon Runner</h1>
+    <p class="tagline">
+      A cream biplane, a red-rock canyon, and the last light of the day.
+      Thread the rings, ride the thermals, drop supplies to the cliff
+      village, and put her back on the mesa strip before dark.
+    </p>
+    <div class="missions">
+      <button data-mission="0"><strong>1 · Ring Run</strong><span>Six amber rings down the canyon, then land.</span></button>
+      <button data-mission="1"><strong>2 · Village Drop</strong><span>Two supply crates for the adobe village pads.</span></button>
+      <button data-mission="2"><strong>3 · Golden Dash</strong><span>Four rings on 42% fuel as the sun drops.</span></button>
+      <button data-mission="3"><strong>0 · Free Flight</strong><span>No contract. Chase the river bends.</span></button>
+    </div>
+    <p class="controls">
+      W / Shift throttle up · S throttle down · ↑↓ pitch · ←→ bank ·
+      mouse steers · Space drop crate / brake · C cockpit · P pause ·
+      R restart · M mute · H help
+    </p>
+  </section>
+  <section id="help" style="display:none">
+    <h2>How to fly</h2>
+    <ul>
+      <li><strong>Take off:</strong> hold W (or Shift), rotate with ↑ past 55 kt.</li>
+      <li><strong>Energy:</strong> dives buy speed, climbs spend it. Below 45 kt at high pitch the wing stalls — nose down, ease off.</li>
+      <li><strong>Thermals:</strong> orange dust spirals lift you for free; the variometer and LIFT lamp show it.</li>
+      <li><strong>Dust devils</strong> shove the airframe — steer around the tan columns.</li>
+      <li><strong>Crates:</strong> Space drops under parachute; the east breeze drifts them, so aim upwind of the pads.</li>
+      <li><strong>Landing:</strong> two white, two red on the PAPI is the glidepath. Gentle, centred and slow scores best; the mesa ends in air.</li>
+      <li><strong>Engine:</strong> full throttle heats it; overheated, it loses a third of its power. Fuel burned lean lasts.</li>
+    </ul>
+    <p>Press H to close.</p>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

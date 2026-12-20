@@ -1,0 +1,122 @@
+/* style.css — page chrome for Solstice Canyon Runner: the canvas is
+   the game; the menu and help panels float over it in canyon plum. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #17101f;
+  color: #f6ecd2;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stage {
+  position: relative;
+  width: min(1280px, 100vw);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  background: #2a1c33;
+}
+
+#menu,
+#help {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px;
+  text-align: center;
+  background: rgba(23, 12, 28, 0.72);
+  border-radius: 10px;
+}
+
+#menu h1 {
+  margin: 0;
+  font-size: clamp(26px, 4.4vw, 46px);
+  letter-spacing: 0.04em;
+  color: #ffd166;
+  text-shadow: 0 2px 18px rgba(228, 87, 46, 0.55);
+}
+
+.tagline {
+  max-width: 640px;
+  margin: 0;
+  line-height: 1.5;
+  color: #ffe9c9;
+}
+
+.missions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  width: min(760px, 92%);
+}
+
+.missions button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  border-radius: 10px;
+  background: rgba(58, 32, 44, 0.88);
+  color: #f6ecd2;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.missions button:hover,
+.missions button:focus-visible {
+  background: rgba(96, 44, 48, 0.95);
+  border-color: #ffd166;
+  outline: none;
+}
+
+.missions button strong {
+  color: #ffd166;
+  font-size: 16px;
+}
+
+.missions button span {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e8d9bd;
+}
+
+.controls {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(246, 236, 210, 0.82);
+}
+
+#help {
+  align-items: flex-start;
+  text-align: left;
+}
+
+#help h2 {
+  margin: 0;
+  color: #ffd166;
+}
+
+#help ul {
+  max-width: 680px;
+  line-height: 1.55;
+  padding-left: 20px;
+}
