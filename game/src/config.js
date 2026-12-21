@@ -70,7 +70,7 @@ export const VIEW = {
   focal: 640, // perspective focal length in pixels
   chaseBack: 21, // metres behind the plane
   chaseUp: 7.5, // metres above the plane
-  terrainStep: 56, // metres between near heightfield samples
+  terrainStep: 40, // metres between near heightfield samples
   terrainRadius: 2300, // haze distance for aerial perspective
 };
 

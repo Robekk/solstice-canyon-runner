@@ -388,10 +388,24 @@ export function createRenderer(canvas) {
     const heightAbove = s.y - WORLD.plateauY;
     const angle = Math.atan2(heightAbove, dist) * (180 / Math.PI);
     const whites = angle > 3.4 ? 4 : angle > 3.0 ? 3 : angle > 2.6 ? 2 : angle > 2.2 ? 1 : 0;
+    // Dark backing plate so the lamp row reads against sunlit rock.
+    const plateL = project(RUNWAY.x - RUNWAY.width / 2 - 6.5, WORLD.plateauY + 1.6, thresholdZ - 26);
+    const plateR = project(RUNWAY.x - RUNWAY.width / 2 - 22.5, WORLD.plateauY + 1.6, thresholdZ - 26);
+    if (plateL && plateR) {
+      const pr = clamp(4.4 * plateL.scale, 2.2, 10);
+      ctx.fillStyle = 'rgba(24,16,28,0.82)';
+      ctx.beginPath();
+      ctx.roundRect(Math.min(plateL.x, plateR.x) - pr, plateL.y - pr, Math.abs(plateR.x - plateL.x) + pr * 2, pr * 2, pr * 0.6);
+      ctx.fill();
+    }
     for (let i = 0; i < 4; i++) {
       const p = project(RUNWAY.x - RUNWAY.width / 2 - 9 - i * 3.4, WORLD.plateauY + 1.6, thresholdZ - 26);
       if (!p) continue;
-      const r = clamp(2.8 * p.scale, 1.6, 6);
+      const r = clamp(4.4 * p.scale, 2.2, 10);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r * 2.4, 0, Math.PI * 2);
+      ctx.fillStyle = i < whites ? 'rgba(255,246,218,0.20)' : 'rgba(255,74,61,0.20)';
+      ctx.fill();
       ctx.beginPath();
       ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
       ctx.fillStyle = i < whites ? '#fff6da' : '#ff4a3d';
